@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KidsGrow+ - Nutrisi Presisi untuk Generasi Bebas Stunting</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #fff;
+            color: #333;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #D6357D 0%, #FF6B35 50%, #7AB547 100%);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        
+        .nav {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 40px;
+        }
+        
+        .logo {
+            font-size: 36px;
+            font-weight: bold;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 35px;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 16px;
+            transition: opacity 0.3s;
+        }
+        
+        .nav-links a:hover {
+            opacity: 0.8;
+        }
+        
+        .hero {
+            background: linear-gradient(135deg, #7AB547 0%, #5FA837 100%);
+            padding: 100px 40px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '🌱';
+            position: absolute;
+            font-size: 600px;
+            opacity: 0.05;
+            right: -150px;
+            top: -150px;
+            transform: rotate(-15deg);
+        }
+        
+        .hero-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero-text h1 {
+            font-size: 64px;
+            margin-bottom: 25px;
+            color: #fff;
+            line-height: 1.1;
+        }
+        
+        .hero-text .tagline {
+            font-size: 28px;
+            color: rgba(255,255,255,0.95);
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+        
+        .hero-text p {
+            font-size: 18px;
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 40px;
+            line-height: 1.7;
+        }
+        
+        .cta-button {
+            background: #FF6B35;
+            color: #fff;
+            padding: 20px 60px;
+            font-size: 18px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            display: inline-block;
+            text-decoration: none;
+            box-shadow: 0 8px 25px rgba(255,107,53,0.4);
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(255,107,53,0.5);
+        }
+        
+        .hero-product {
+            text-align: center;
+        }
+        
+        .product-mockup {
+            width: 100%;
+            max-width: 450px;
+            height: 550px;
+            background: linear-gradient(145deg, #fff, #f0f0f0);
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 150px;
+            box-shadow: 0 25px 70px rgba(0,0,0,0.25);
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        .product-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: #D6357D;
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+        
+        .features {
+            max-width: 1400px;
+            margin: 100px auto;
+            padding: 0 40px;
+        }
+        
+        .section-title {
+            font-size: 52px;
+            text-align: center;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #D6357D, #FF6B35);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .section-subtitle {
+            text-align: center;
+            color: #666;
+            font-size: 20px;
+            margin-bottom: 70px;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            margin-bottom: 100px;
+        }
+        
+        .feature-card {
+            background: #fff;
+            padding: 50px 40px;
+            border-radius: 30px;
+            border: 2px solid #f0f0f0;
+            transition: all 0.3s;
+            text-align: center;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+            border-color: #7AB547;
+        }
+        
+        .feature-icon {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 30px;
+            background: linear-gradient(135deg, #D6357D, #FF6B35);
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+        }
+        
+        .feature-card h3 {
+            font-size: 28px;
+            margin-bottom: 20px;
+            color: #333;
+        }
+        
+        .feature-card p {
+            color: #666;
+            line-height: 1.8;
+            font-size: 16px;
+        }
+        
+        .qr-section {
+            background: linear-gradient(135deg, #FF6B35 0%, #D6357D 100%);
+            padding: 100px 40px;
+            color: #fff;
+        }
+        
+        .qr-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+        
+        .qr-text h2 {
+            font-size: 48px;
+            margin-bottom: 30px;
+            line-height: 1.2;
+        }
+        
+        .qr-text p {
+            font-size: 18px;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            opacity: 0.95;
+        }
+        
+        .qr-features {
+            list-style: none;
+            margin-top: 40px;
+        }
+        
+        .qr-features li {
+            padding: 18px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+            font-size: 17px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .qr-features li:last-child {
+            border-bottom: none;
+        }
+        
+        .qr-features li:before {
+            content: "✓";
+            font-weight: bold;
+            font-size: 24px;
+            color: #7AB547;
+            background: rgba(255,255,255,0.2);
+            width: 35px;
+            height: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+        
+        .qr-mockup {
+            background: #fff;
+            padding: 50px;
+            border-radius: 30px;
+            box-shadow: 0 25px 70px rgba(0,0,0,0.3);
+            text-align: center;
+        }
+        
+        .qr-code {
+            width: 280px;
+            height: 280px;
+            background: linear-gradient(135deg, #7AB547, #5FA837);
+            margin: 0 auto 25px;
+            border-radius: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 100px;
+        }
+        
+        .qr-mockup h3 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 24px;
+        }
+        
+        .qr-mockup p {
+            color: #666;
+            font-size: 16px;
+        }
+        
+        .growth-check {
+            background: linear-gradient(to bottom, #f8f9fa, #fff);
+            padding: 100px 40px;
+        }
+        
+        .growth-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .check-form {
+            background: #fff;
+            padding: 60px;
+            border-radius: 30px;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.1);
+            margin-top: 50px;
+            border: 2px solid #f0f0f0;
+        }
+        
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .form-group label {
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: #333;
+            font-size: 16px;
+        }
+        
+        .form-group input,
+        .form-group select {
+            padding: 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 15px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #7AB547;
+        }
+        
+        .form-full {
+            grid-column: 1 / -1;
+        }
+        
+        .submit-btn {
+            background: linear-gradient(135deg, #7AB547, #5FA837);
+            color: #fff;
+            padding: 20px 60px;
+            font-size: 18px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.3s;
+            width: 100%;
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-2px);
+        }
+        
+        .nutrition {
+            max-width: 1400px;
+            margin: 100px auto;
+            padding: 0 40px;
+        }
+        
+        .nutrition-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            margin-top: 50px;
+        }
+        
+        .nutrition-visual {
+            background: linear-gradient(135deg, #f8f9fa, #fff);
+            padding: 50px;
+            border-radius: 30px;
+            border: 2px solid #f0f0f0;
+        }
+        
+        .nutrition-chart {
+            background: #fff;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+        
+        .nutrition-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .nutrition-item:last-child {
+            border-bottom: none;
+        }
+        
+        .nutrition-name {
+            font-size: 16px;
+            color: #333;
+            font-weight: 500;
+        }
+        
+        .nutrition-bar {
+            flex: 1;
+            height: 10px;
+            background: #f0f0f0;
+            border-radius: 10px;
+            margin: 0 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .nutrition-fill {
+            height: 100%;
+            background: linear-gradient(135deg, #7AB547, #5FA837);
+            border-radius: 10px;
+            transition: width 1s ease;
+        }
+        
+        .nutrition-value {
+            font-size: 16px;
+            color: #7AB547;
+            font-weight: bold;
+        }
+        
+        .nutrition-info h3 {
+            font-size: 36px;
+            margin-bottom: 25px;
+            color: #333;
+        }
+        
+        .nutrition-info p {
+            font-size: 17px;
+            line-height: 1.8;
+            color: #666;
+            margin-bottom: 20px;
+        }
+        
+        .price-section {
+            background: linear-gradient(135deg, #D6357D, #FF6B35);
+            padding: 100px 40px;
+            color: #fff;
+            text-align: center;
+        }
+        
+        .price-content {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .price-content h2 {
+            font-size: 52px;
+            margin-bottom: 30px;
+        }
+        
+        .price-content p {
+            font-size: 20px;
+            margin-bottom: 50px;
+            opacity: 0.95;
+            line-height: 1.6;
+        }
+        
+        .price-box {
+            background: rgba(255,255,255,0.15);
+            padding: 60px;
+            border-radius: 30px;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255,255,255,0.2);
+        }
+        
+        .price-amount {
+            font-size: 72px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        
+        .price-description {
+            font-size: 18px;
+            opacity: 0.95;
+            margin-bottom: 30px;
+        }
+        
+        .price-features {
+            list-style: none;
+            text-align: left;
+            max-width: 500px;
+            margin: 0 auto 40px;
+        }
+        
+        .price-features li {
+            padding: 12px 0;
+            font-size: 16px;
+        }
+        
+        .price-features li:before {
+            content: "✓ ";
+            margin-right: 10px;
+            font-weight: bold;
+        }
+        
+        .cta-section {
+            background: linear-gradient(135deg, #7AB547, #5FA837);
+            padding: 100px 40px;
+            text-align: center;
+            color: #fff;
+        }
+        
+        .cta-section h2 {
+            font-size: 52px;
+            margin-bottom: 25px;
+        }
+        
+        .cta-section p {
+            font-size: 22px;
+            margin-bottom: 50px;
+            opacity: 0.95;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.6;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            gap: 25px;
+            justify-content: center;
+        }
+        
+        .btn-white {
+            background: #fff;
+            color: #7AB547;
+            padding: 20px 60px;
+            font-size: 18px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn-white:hover {
+            transform: translateY(-3px);
+        }
+        
+        .footer {
+            background: #2c2c2c;
+            padding: 60px 40px 30px;
+            color: #ccc;
+        }
+        
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 50px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-section h4 {
+            color: #fff;
+            margin-bottom: 25px;
+            font-size: 18px;
+        }
+        
+        .footer-section ul {
+            list-style: none;
+        }
+        
+        .footer-section ul li {
+            margin-bottom: 14px;
+        }
+        
+        .footer-section a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+            font-size: 15px;
+        }
+        
+        .footer-section a:hover {
+            color: #7AB547;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #444;
+            color: #999;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <nav class="nav">
+            <div class="logo">
+                👶 KidsGrow+
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">Beranda</a></li>
+                <li><a href="#produk">Produk</a></li>
+                <li><a href="#nutrisi">Nutrisi</a></li>
+                <li><a href="#growth-check">Growth Check</a></li>
+                <li><a href="#program-csr">Program CSR</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>Nestlé KidsGrow+</h1>
+                <div class="tagline">Nutrisi Presisi untuk Generasi Bebas Stunting</div>
+                <p>Susu formula anti-stunting dengan harga terjangkau yang dilengkapi teknologi QR Code untuk verifikasi kandungan, edukasi, dan Growth Check yang dipersonalisasi. Bersama kita wujudkan Indonesia bebas stunting!</p>
+                <a href="#produk" class="cta-button">Pelajari Lebih Lanjut</a>
+            </div>
+            <div class="hero-product">
+                <div class="product-mockup">
+                    <div class="product-badge">BPOM ✓</div>
+                    🥛
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="features" id="produk">
+        <h2 class="section-title">Mengapa KidsGrow+?</h2>
+        <p class="section-subtitle">Lebih dari sekadar susu formula, KidsGrow+ adalah ekosistem nutrisi lengkap untuk mendukung tumbuh kembang optimal anak Indonesia</p>
+        <div class="feature-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🛡️</div>
+                <h3>Anti-Stunting Formula</h3>
+                <p>Diformulasikan khusus dengan nutrisi lengkap untuk mencegah stunting: protein berkualitas tinggi, kalsium, zat besi, vitamin D3, dan mikronutrien esensial lainnya yang disesuaikan dengan kebutuhan anak Indonesia.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💰</div>
+                <h3>Harga Terjangkau</h3>
+                <p>Economy pack dengan harga ramah keluarga Indonesia mulai dari Rp 8.000, tanpa mengurangi kualitas nutrisi. Tersedia program subsidi untuk keluarga di daerah prioritas stunting.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">✅</div>
+                <h3>Transparan & Verified</h3>
+                <p>Setiap kemasan dilengkapi QR Code untuk akses langsung ke sertifikat BPOM, hasil lab independent, dan detail kandungan. Anti-hoaks, 100% terpercaya dan terverifikasi.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h3>Growth Check Presisi</h3>
+                <p>Sistem monitoring tumbuh kembang dengan input sederhana (usia, berat, tinggi) untuk rekomendasi konsumsi yang dipersonalisasi sesuai kebutuhan unik setiap anak.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🎓</div>
+                <h3>Edukasi Nutrisi</h3>
+                <p>Akses gratis ke panduan gizi lengkap, resep MPASI bergizi, tips parenting berbasis sains, dan konsultasi langsung dengan ahli nutrisi melalui platform digital KidsGrow+.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🌏</div>
+                <h3>Distribusi Merata</h3>
+                <p>Kemitraan dengan 10,000+ posyandu, klinik, dan retail lokal untuk memastikan KidsGrow+ tersedia hingga pelosok Indonesia, bahkan daerah terpencil sekalipun.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="qr-section">
+        <div class="qr-content">
+            <div class="qr-text">
+                <h2>Scan QR Code, Akses Semua Informasi</h2>
+                <p>Setiap kemasan KidsGrow+ dilengkapi dengan QR Code unik yang memberikan Anda akses penuh dan transparan terhadap semua informasi produk:</p>
+                <ul class="qr-features">
+                    <li>Verifikasi BPOM & sertifikat halal MUI</li>
+                    <li>Detail lengkap kandungan nutrisi per sajian</li>
+                    <li>Hasil uji laboratorium independent terakreditasi</li>
+                    <li>Panduan takaran sesuai usia dan berat anak</li>
+                    <li>Video tutorial penyajian yang benar dan higienis</li>
+                    <li>Edukasi anti-hoaks tentang nutrisi anak</li>
+                    <li>Link langsung ke Growth Check dan konsultasi ahli</li>
+                    <li>Testimoni & review terverifikasi dari orangtua lain</li>
+                </ul>
+            </div>
+            <div class="qr-mockup">
+                <div class="qr-code">📱</div>
+                <h3>Scan & Verifikasi</h3>
+                <p>Transparansi penuh, kepercayaan maksimal untuk kesehatan anak Anda</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="growth-check" id="growth-check">
+        <div class="growth-content">
+            <h2 class="section-title">Growth Check - Monitoring Tumbuh Kembang</h2>
+            <p class="section-subtitle">Masukkan data anak Anda untuk mendapatkan analisis pertumbuhan dan rekomendasi nutrisi yang dipersonalisasi berdasarkan standar WHO dan Kemenkes RI</p>
+            
+            <div class="check-form">
+                <form>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="nama">Nama Anak</label>
+                            <input type="text" id="nama" placeholder="Masukkan nama anak">
+                        </div>
+                        <div class="form-group">
+                            <label for="gender">Jenis Kelamin</label>
+                            <select id="gender">
+                                <option>Pilih jenis kelamin</option>
+                                <option>Laki-laki</option>
+                                <option>Perempuan</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="usia">Usia (bulan)</label>
+                            <input type="number" id="usia" placeholder="Contoh: 24">
+                        </div>
+                        <div class="form-group">
+                            <label for="berat">Berat Badan (kg)</label>
+                            <input type="number" id="berat" step="0.1" placeholder="Contoh: 12.5">
+                        </div>
+                        <div class="form-group">
+                            <label for="tinggi">Tinggi Badan (cm)</label>
+                            <input type="number" id="tinggi" step="0.1" placeholder="Contoh: 85.5">
+                        </div>
+                        <div class="form-group">
+                            <label for="sensitivitas">Sensitivitas Khusus</label>
+                            <select id="sensitivitas">
+                                <option>Tidak ada</option>
+                                <option>Intoleransi laktosa</option>
+                                <option>Alergi susu sapi</option>
+                                <option>Alergi kacang</option>
+                                <option>Lainnya</option>
+                            </select>
+                        </div>
+                        <div class="form-group form-full">
+                            <label for="kebiasaan">Kebiasaan Makan Anak</label>
+                            <input type="text" id="kebiasaan" placeholder="Contoh: Sering makan sayur, jarang protein hewani, pilih-pilih makanan, dll">
+                        </div>
+                    </div>
+                    <button type="submit" class="submit-btn">Dapatkan Rekomendasi Nutrisi Sekarang</button>
+                </form>
+                <p style="text-align: center; margin-top: 25px; color: #666; font-size: 15px;">
+                    ⚡ Hasil analisis instant dalam 10 detik | 🔒 Data Anda aman dan terenkripsi | 👨‍⚕️ Dikembangkan bersama ahli gizi
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="nutrition" id="nutrisi">
+        <h2 class="section-title">Kandungan Nutrisi Lengkap</h2>
+        <p class="section-subtitle">Formulasi khusus untuk memenuhi kebutuhan nutrisi harian anak Indonesia</p>
+        
+        <div class="nutrition-grid">
+            <div class="nutrition-visual">
+                <div class="nutrition-chart">
+                    <div class="nutrition-item">
+                        <span class="nutrition-name">Protein</span>
+                        <div class="nutrition-bar">
+                            <div class="nutrition-fill" style="width: 90%;"></div>
+                        </div>
+                        <span class="nutrition-value">12g</span>
+                    </div>
+                    <div class="nutrition-item">
+                        <span class="nutrition-name">Kalsium</span>
+                        <div class="nutrition-bar">
+                            <div class="nutrition-fill" style="width: 85%;"></div>
+                        </div>
+                        <span class="nutrition-value">450mg</span>
+                    </div>
+                    <div class="nutrition-item">
+                        <span class="nutrition-name">Zat Besi</span>
+                        <div class="nutrition-bar">
+                            <div class="nutrition-fill" style="width: 95%;"></div>
+                        </div>
+                        <span class="nutrition-value">8mg</span>
+                    </div>
+                    <div class="nutrition-item">
+                        <span class="nutrition-name">Vitamin D3</span>
+                        <div class="nutrition-bar">
+                            <div class="nutrition-fill" style="width: 88%;"></div>
+                        </div>
+                        <span class="nutrition-value">400 IU</span>
+                    </div>
+                    <div class="nutrition-item">
+                        <span class="nutrition-name">DHA & Omega-3</span>
+                        <div class="nutrition-bar">
+                            <div class="nutrition-fill" style="width: 92%;"></div>
+                        </div>
